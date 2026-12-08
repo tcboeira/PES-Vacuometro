@@ -3,7 +3,7 @@
  * Vácuômetro PWA — Service Worker Offline (sw.js)
  * ============================================================
  */
-const CACHE_NAME = 'vacuometro-pwa-v3';
+const CACHE_NAME = 'vacuometro-pwa-v4';
 const ASSETS = [
     './',
     './index.html',

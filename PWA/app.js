@@ -1055,11 +1055,29 @@
     }
 
     async function instalarPWA() {
-        if (!deferredInstallPrompt) return;
-        deferredInstallPrompt.prompt();
-        await deferredInstallPrompt.userChoice;
-        deferredInstallPrompt = null;
-        document.getElementById('btn-install').style.display = 'none';
+        const guiaManual =
+            'Para instalar manualmente no aparelho:\n\n'
+            + '• Chrome (Android): toque no menu ⋮ (canto superior direito) → "Instalar aplicativo" ou "Adicionar à tela inicial".\n'
+            + '• Edge (Android): toque no menu ☰ (inferior direito) → "Adicionar ao telefone".\n'
+            + '• Safari (iPhone/iPad): toque em Compartilhar (⬆️) → "Adicionar à Tela de Início".';
+
+        if (!deferredInstallPrompt) {
+            alert(guiaManual);
+            return;
+        }
+
+        try {
+            await deferredInstallPrompt.prompt();
+            const choice = await deferredInstallPrompt.userChoice;
+            deferredInstallPrompt = null;
+            if (choice && choice.outcome === 'accepted') {
+                document.getElementById('btn-install').style.display = 'none';
+                alert('Instalação iniciada! Aguarde alguns segundos e procure o ícone "Vácuômetro" na gaveta de aplicativos (letra V) ou na última página da tela inicial.');
+            }
+        } catch (err) {
+            deferredInstallPrompt = null;
+            alert(guiaManual);
+        }
     }
 
     async function inicializarApp() {
@@ -1075,6 +1093,12 @@
             ev.preventDefault();
             deferredInstallPrompt = ev;
             document.getElementById('btn-install').style.display = 'inline-flex';
+        });
+
+        root.addEventListener('appinstalled', () => {
+            deferredInstallPrompt = null;
+            document.getElementById('btn-install').style.display = 'none';
+            mostrarFlash('📲 Vácuômetro instalado na tela inicial!', 'flash-success');
         });
 
         document.getElementById('num-input').addEventListener('keydown', (e) => {

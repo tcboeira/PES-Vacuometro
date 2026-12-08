@@ -16,8 +16,16 @@ Esta pasta contém a versão **Progressive Web App (PWA)** do **Vácuômetro**, 
    - **Source:** `Deploy from a branch`
    - **Branch:** `main` / `/ (root)`
 3. Acesse pelo navegador do celular: `https://tcboeira.github.io/PES-Vacuometro/PWA/`
-   - **Android (Chrome):** toque no banner **Instalar App** ou no menu `⋮ → Adicionar à tela inicial`.
+   - **Android (Chrome):** toque no banner **📲 Instalar App** ou no menu `⋮ → Instalar aplicativo` *(procure o ícone `Vácuômetro` na gaveta de apps após ~10 s)*.
+   - **Android (Edge):** toque no menu **`☰` (inferior direito) → Adicionar ao telefone → Instalar**.
    - **iPhone / iPad (Safari):** toque no botão **Compartilhar (`⬆️`) → Adicionar à Tela de Início**.
+
+## Tour Visual das Telas (Mobile)
+
+| Aba Registrar | Aba Ondas / Pista | Aba Ranking | Aba Dados / Join |
+| :---: | :---: | :---: | :---: |
+| <img src="../_img/0_pwa_tela01.png" width="190" alt="Registrar PWA"/> | <img src="../_img/0_pwa_tela02.png" width="190" alt="Ondas e Pista PWA"/> | <img src="../_img/0_pwa_tela03.png" width="190" alt="Ranking PWA"/> | <img src="../_img/0_pwa_tela04.png" width="190" alt="Dados e Importação PWA"/> |
+| Teclado numérico e cronômetro | Configuração de pista e ondas (<a href="../_img/0_pwa_tela02a.png">ver todas</a>) | Pódio por distância (<a href="../_img/0_pwa_tela03a.png">ver geral</a>) | Importação, exportação (<a href="../_img/0_pwa_tela04a.png">ver</a>) e Join (<a href="../_img/0_pwa_tela04b.png">ver</a>) |
 
 ## Como Testar Localmente no PC
 ```powershell

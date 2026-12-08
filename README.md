@@ -4,9 +4,10 @@
 **Autor:** Thiago Boeira (`tcboeira@gmail.com`)  
 **Projeto:** Vácuômetro *(nome inspirado em "medir o tempo desde que a empresa responsável nos deixou no vácuo")*  
 **Repositório:** [https://github.com/tcboeira/PES-Vacuometro](https://github.com/tcboeira/PES-Vacuometro)  
-**Tecnologia:** Python 3.10+ (Flask + SQLite + Interface Web Local)  
+**Versão Mobile (PWA):** [https://tcboeira.github.io/PES-Vacuometro/PWA/](https://tcboeira.github.io/PES-Vacuometro/PWA/)  
+**Tecnologia:** Python 3.10+ (Flask + SQLite) & PWA Offline (HTML/JS/IndexedDB)  
 **Data de Atualização:** Dezembro de 2026  
-**Status do Projeto:** Ativo / Pronto para Uso em Eventos (Offline e Rede Local)  
+**Status do Projeto:** Ativo / Pronto para Uso em Eventos (Offline, Rede Local e Celular/Tablet)  
 
 ---
 
@@ -25,6 +26,7 @@
 | 💻 **2. Requisitos e Instalação** | Como baixar, instalar o Python e preparar o ambiente passo a passo | [Ir para Seção 2](#2-requisitos-e-como-instalar-do-zero-passo-a-passo) |
 | 🚀 **3. Como Usar na Prática** | Do arquivo de atletas até a corrida, ranking e exportação para Excel | [Ir para Seção 3](#3-como-usar-na-prática-do-cadastro-ao-resultado-final) |
 | 📸 **Tour Visual (Prints)** | Conheça cada área da tela e veja uma corrida simulada passo a passo | [Ir para Tour Visual](#-tour-visual-e-uso-simulado-passo-a-passo-nas-telas) |
+| 📱 **Versão Mobile (PWA)** | App offline para celular/tablet, instalação e prints das 4 abas | [Ir para Versão PWA](#-versão-mobile--tablet-pwa-100-offline) |
 | 📁 **4. Arquivos e Scripts** | Explicação técnica do papel de cada arquivo do projeto | [Ir para Seção 4](#4-inventário-e-papel-de-cada-arquivo-e-script) |
 | 🗄️ **5. SQLite e Cálculo de Voltas** | Por que usamos SQLite, estrutura das tabelas e matemática das voltas | [Ir para Seção 5](#5-por-que-sqlite-e-como-os-dados-funcionam) |
 | 📊 **6. Exportação e Leitura de Dados** | Detalhes das planilhas CSV (`Resumo` e `Parciais`) e leitura direta do banco | [Ir para Seção 6](#6-exportação-e-leitura-dos-dados-consolidados) |
@@ -261,6 +263,56 @@ Após clicar em **⏹ Encerrar** na Onda 1, os cartões de `3 km` e `5 km` passa
 
 ---
 
+## 📱 Versão Mobile / Tablet (PWA 100% Offline)
+
+Pensando no cenário em que **não há notebooks na largada/chegada, mas todo mundo tem um celular no bolso**, o Vácuômetro conta também com a pasta **`PWA/`** — um **Progressive Web App (PWA)** publicado diretamente no GitHub Pages em:
+
+👉 **[https://tcboeira.github.io/PES-Vacuometro/PWA/](https://tcboeira.github.io/PES-Vacuometro/PWA/)** *(atenção ao `/PWA/` em maiúsculas)*
+
+### O que muda no Celular / Tablet
+- **Zero instalação de Python:** roda direto no navegador do **Android**, **iPhone** ou **iPad**.
+- **100% Offline (Modo Avião):** após abrir 1 única vez com internet, o *Service Worker* grava todo o aplicativo em cache e o **IndexedDB** guarda atletas, ondas e passagens localmente com segurança.
+- **Recursos de Campo:** teclado numérico gigante para o polegar, controle rápido de ondas (**Largar**, **Encerrar**, **Reabrir** e **Reiniciar**) na própria tela de registro, **☀️ Modo Sol** (alto contraste ao ar livre), **Wake Lock** (evita que a tela apague), vibração tátil, importação/exportação nativa de **Excel (`.xlsx`)** além de CSV, e **Join Geral** entre múltiplos celulares via backup JSON.
+
+### Como Instalar no Telefone
+1. Acesse **`https://tcboeira.github.io/PES-Vacuometro/PWA/`** no celular.
+2. Siga conforme seu navegador:
+   - **Android (Chrome):** toque em **📲 Instalar App** no topo ou no menu `⋮` → **Instalar aplicativo** *(o ícone aparece após ~10 s na gaveta de aplicativos em `Vácuômetro`)*.
+   - **Android (Edge):** toque no menu **`☰`** (inferior direito) → **Adicionar ao telefone** → **Instalar**.
+   - **iPhone / iPad (Safari):** toque em **Compartilhar (`⬆️`)** → **Adicionar à Tela de Início**.
+
+### Tour Visual da Versão Mobile (As 4 Abas do PWA)
+
+#### Aba 1 — ⏱️ Registrar (Cronômetro, Controle de Ondas e Teclado Numérico)
+Tela principal de operação na pista: mostra o resumo da prova, status de cache offline/tela acesa, botão **☀️ Modo Sol**, **📲 Instalar App**, relógio principal, teclado numérico grande (`0–9`, `Espaço`, `⌫`, `Limpar`, `✓ REGISTRAR`) e botão **↩ Desfazer Última Passagem**. *(Na versão mais recente do PWA, esta tela também traz o **Controle Rápido de Ondas** com botões diretos de Largar, Encerrar e Reiniciar logo acima do campo de entrada).*
+
+| Aba Registrar (`0_pwa_tela01.png`) |
+| :---: |
+| <img src="_img/0_pwa_tela01.png" width="270" alt="Tela Registrar do Vácuômetro PWA"/> |
+
+#### Aba 2 — 🚦 Ondas / Pista (Configuração da Pista e Baterias)
+Define a metragem da pista (`m`/`km`) com prévia automática de voltas e gerencia todas as ondas (**+ Nova Onda**, **▶ Largar Pendentes**, **▶ Largar**, **⏹ Encerrar**, **↩ Reabrir**, **↺ Reiniciar**, **✎ Editar** e **✕ Excluir**).
+
+| Configuração da Pista (`0_pwa_tela02.png`) | Controle das 3 Ondas (`0_pwa_tela02a.png`) |
+| :---: | :---: |
+| <img src="_img/0_pwa_tela02.png" width="270" alt="Configuração da pista no PWA"/> | <img src="_img/0_pwa_tela02a.png" width="270" alt="Controle de ondas e baterias no PWA"/> |
+
+#### Aba 3 — 🏆 Ranking (Provisório por Distância e Classificação Geral)
+Filtros por distância e categoria, cartões individuais por distância com medalhas (🥇 🥈 🥉), voltas, tempo e diferença para o líder, seguidos da tabela completa **Classificação Geral** com busca por número ou nome.
+
+| Ranking por Distância (`0_pwa_tela03.png`) | Classificação Geral (`0_pwa_tela03a.png`) |
+| :---: | :---: |
+| <img src="_img/0_pwa_tela03.png" width="270" alt="Ranking provisório por distância no PWA"/> | <img src="_img/0_pwa_tela03a.png" width="270" alt="Classificação geral no PWA"/> |
+
+#### Aba 4 — ⚙️ Dados / Join (Importação, Excel/CSV, Compartilhamento e Join Offline)
+Centraliza a importação de planilhas de atletas (com suporte atual a **`.xlsx` e `.csv`** + modelo pronto), cadastro rápido de **Atleta Avulso**, exportação/compartilhamento sem cabos (Excel `.xlsx` em 2 abas, CSV e Backup JSON), **🔗 Join Geral** para mesclar arquivos de 2 ou mais celulares com janela anti-duplicidade e reinício da prova (**↺ Nova Prova** / **🗑️ Restaurar Padrão de Fábrica**).
+
+| Importar e Avulso (`0_pwa_tela04.png`) | Exportar e Compartilhar (`0_pwa_tela04a.png`) | Join Geral e Limpeza (`0_pwa_tela04b.png`) |
+| :---: | :---: | :---: |
+| <img src="_img/0_pwa_tela04.png" width="240" alt="Importação e cadastro avulso no PWA"/> | <img src="_img/0_pwa_tela04a.png" width="240" alt="Exportação e compartilhamento no PWA"/> | <img src="_img/0_pwa_tela04b.png" width="240" alt="Join geral e limpeza no PWA"/> |
+
+---
+
 # PARTE 2 — Documentação Técnico-Teórica e Operação Avançada
 
 ## 4. Inventário e Papel de Cada Arquivo e Script
@@ -273,7 +325,8 @@ Após clicar em **⏹ Encerrar** na Onda 1, os cartões de `3 km` e `5 km` passa
 | **`atletas_01.csv`** | Massa de Dados | Arquivo CSV de referência com os campos cadastrais esperados pelo importador. |
 | **`requirements.txt`** | Manifesto de Dependências | Declara a dependência mínima `flask>=3.0.0`. Todo o restante usa exclusivamente a biblioteca padrão do Python (`sqlite3`, `csv`, `decimal`, `argparse`, `socket`, `webbrowser`). |
 | **`cronometragem.db`** | Banco de Dados | Arquivo único SQLite gerado automaticamente na primeira execução de `app.py` ou `import_atletas.py`. |
-| **`_img/`** | Imagens / Documentação | Capturas de tela ilustrativas dos painéis e da simulação de uso exibidas neste `README.md`. |
+| **`_img/`** | Imagens / Documentação | Capturas de tela ilustrativas da versão Desktop (`01_*.png` a `08_*.png`) e da versão Mobile PWA (`0_pwa_*.png`) exibidas neste `README.md`. |
+| **`PWA/`** | Aplicativo Web Offline (Mobile) | Versão 100% estática e offline-first (`index.html`, `styles.css`, `core.js`, `db.js`, `xlsx_lite.js`, `app.js`, `manifest.json`, `sw.js`, `icons/`) para uso em celulares/tablets via GitHub Pages. |
 
 ### Fluxo de Dados da Arquitetura
 
