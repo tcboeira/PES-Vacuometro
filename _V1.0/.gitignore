@@ -1,0 +1,27 @@
+# Ambientes virtuais Python
+.venv/
+venv/
+env/
+
+# Cache e artefatos Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Bancos de dados SQLite locais (gerados em execução/testes)
+cronometragem.db
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Relatórios CSV exportados durante provas/testes
+cronometragem_resumo_*.csv
+cronometragem_parciais_*.csv
+
+# Arquivos temporários de SO e IDEs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
