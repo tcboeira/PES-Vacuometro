@@ -25,3 +25,6 @@ cronometragem_parciais_*.csv
 Thumbs.db
 .vscode/
 .idea/
+
+# Histórico local de conversas Antigravity
+HISTORICO_CONVERSAS_ANTIGRAVITY.md
